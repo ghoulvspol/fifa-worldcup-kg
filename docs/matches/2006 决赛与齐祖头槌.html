@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2006 决赛与齐祖头槌 - FIFA 世界杯知识图谱</title>
+<link rel="icon" type="image/svg+xml" href="/fifa-worldcup-kg/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#FAF7F2;
+  --bg2:#F3EDE4;
+  --text:#1B1B18;
+  --text2:#6B6560;
+  --gold:#B8860B;
+  --gold-light:#D4A843;
+  --gold-glow:rgba(184,134,11,.12);
+  --navy:#1A2332;
+  --navy-light:#2C3E50;
+  --cream:#FFF8EE;
+  --border:#E0D6C8;
+  --card:#FFFFFF;
+  --link:#8B5E0B;
+  --serif:'Noto Serif SC','Crimson Pro',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --sidebar-w:260px;
+}
+
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);display:flex;min-height:100vh;line-height:1.8;-webkit-font-smoothing:antialiased}
+
+.sidebar{width:var(--sidebar-w);background:var(--navy);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sidebar-header{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#fff;font-size:17px;font-weight:700;text-decoration:none;letter-spacing:.5px;font-family:var(--serif);display:block}
+.logo:hover{color:var(--gold-light)}
+
+.sidebar-nav{flex:1;padding:8px 0;overflow-y:auto;display:flex;flex-direction:column;height:100%}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+
+.nav-link{display:block;padding:6px 16px;color:#cbd5e1;text-decoration:none;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid transparent;transition:all .15s}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{color:#fff;background:rgba(184,134,11,.15);border-left-color:var(--gold);font-weight:600}
+.nav-home{font-size:14px;padding:10px 16px;font-weight:500;margin-bottom:4px}
+.nav-changelog{margin-top:auto;padding:14px 16px;font-size:12px;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.08)}
+.nav-changelog:hover{color:rgba(255,255,255,.7)}
+.nav-changelog.active{color:var(--gold-light)}
+
+.nav-group{margin-bottom:2px}
+.nav-group-title{padding:8px 16px;color:#cbd5e1;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none;transition:color .15s}
+.nav-group-title:hover{color:#fff}
+.caret{display:inline-block;width:0;height:0;border-left:5px solid #cbd5e1;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s}
+.nav-group.open .nav-group-title .caret{transform:rotate(90deg);border-left-color:#fff}
+.nav-group-title .badge{margin-left:auto;background:rgba(255,255,255,.1);color:#cbd5e1;font-size:11px;padding:1px 6px;border-radius:8px;font-weight:400}
+.nav-group-items{display:none;padding-left:8px}
+.nav-group.open .nav-group-items{display:block}
+
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--navy);color:#fff;border:none;font-size:20px;padding:6px 10px;border-radius:6px;cursor:pointer}
+
+.main{margin-left:max(var(--sidebar-w), calc((100vw - 1160px) / 2));flex:1;position:relative;max-width:1160px;padding:0}
+.main::after{content:'';position:fixed;top:0;left:var(--sidebar-w);right:0;bottom:0;pointer-events:none;opacity:.03;z-index:999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.fav-wrap{position:absolute;top:24px;right:48px;z-index:50}
+.fav-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--card);border:1px solid var(--border);border-radius:24px;color:var(--gold);font-size:16px;cursor:pointer;transition:all .25s;font-family:var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.fav-btn:hover{border-color:var(--gold);box-shadow:0 4px 16px var(--gold-glow);transform:translateY(-1px)}
+.fav-label{font-size:13px;color:var(--text2);font-weight:500}
+.fav-btn:hover .fav-label{color:var(--gold)}
+.fav-pop{display:none;position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:0 8px 32px rgba(0,0,0,.12);font-size:13px;min-width:240px;z-index:51;color:var(--text);line-height:1.6}
+.fav-pop.show{display:block}
+.fav-pop kbd{background:var(--bg2);padding:2px 7px;border-radius:4px;font-size:12px;border:1px solid var(--border);font-family:var(--sans);color:var(--navy);font-weight:600}
+.fav-pop-copy{display:block;width:100%;margin-top:10px;padding:8px 0;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:12px;cursor:pointer;text-align:center;transition:all .15s;font-family:var(--sans)}
+.fav-pop-copy:hover{border-color:var(--gold);color:var(--gold)}
+.fav-pop-copy.copied{background:#ecfdf5;border-color:#6ee7b7;color:#059669}
+
+.article.changelog h2{border-bottom-color:var(--gold);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.version{display:inline-flex;align-items:center;background:var(--gold);color:#fff;font-size:13px;font-weight:700;padding:3px 11px;border-radius:6px;font-family:var(--sans);letter-spacing:.3px}
+.changelog-date{font-size:14px;color:var(--text2);font-weight:500;font-family:var(--sans)}
+.change-list{list-style:none;padding:0;margin:16px 0}
+.change-list li{padding:10px 0 10px 18px;position:relative;border-bottom:1px solid var(--border);font-size:14px;line-height:1.75}
+.change-list li:last-child{border-bottom:none}
+.change-list li::before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.change-type{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;color:#fff;font-weight:600;margin-right:8px;font-family:var(--sans);vertical-align:1px;letter-spacing:.2px}
+.change-type.feat{background:#059669}
+.change-type.fix{background:#dc2626}
+.change-type.plan{background:#3b82f6}
+.change-list li strong{color:var(--navy);font-weight:700}
+
+.article{max-width:820px;padding:48px 48px 80px}
+.meta{font-size:13px;color:var(--text2);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.type-badge{font-size:11px;padding:2px 8px;border-radius:4px;color:#fff;font-weight:600}
+.type-赛事{background:#1A6B7C}
+.type-概念{background:#7C5E2A}
+.type-国家队{background:#2A6B4F}
+.type-人物{background:#8B2F2F}
+.type-比赛{background:#5E4A8B}
+.type-索引{background:#6B6560}
+
+.article h1{font-family:var(--serif);font-size:28px;line-height:1.3;margin-bottom:24px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.article h2{font-family:var(--serif);font-size:21px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);font-weight:700;color:var(--navy)}
+.article h3{font-family:var(--serif);font-size:17px;margin:24px 0 10px;font-weight:600;color:var(--navy-light)}
+.article p{margin:10px 0}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{margin:4px 0}
+.article a{color:var(--link);text-decoration:none;background:linear-gradient(to bottom,transparent 60%,var(--gold-glow) 60%);transition:background .2s}
+.article a:hover{background:linear-gradient(to bottom,transparent 40%,rgba(184,134,11,.2) 40%)}
+.article blockquote{background:var(--cream);border-left:4px solid var(--gold);padding:14px 20px;margin:16px 0;border-radius:0 8px 8px 0;font-style:italic;color:#5C4813;font-family:var(--serif)}
+.article blockquote p{margin:0}
+.article blockquote a{background:none;color:var(--gold)}
+.article blockquote a:hover{text-decoration:underline}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+.article th{background:var(--bg2);font-weight:600;color:var(--navy)}
+.article strong{font-weight:700}
+.article hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+.article code{background:var(--bg2);padding:2px 6px;border-radius:3px;font-size:13px;font-family:'SF Mono',Menlo,Consolas,monospace;color:#5C4813}
+
+.main.has-backlinks{display:grid;grid-template-columns:minmax(0,820px) 280px;gap:0 24px;max-width:1160px}
+.main-content{min-width:0}
+
+.backlinks-panel{grid-column:2;grid-row:1/-1;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:24px 0 24px 20px;border-left:1px solid var(--border);font-size:13px;align-self:start}
+.backlinks-panel::-webkit-scrollbar{width:3px}
+.backlinks-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.bl-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bl-panel-title{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.bl-count{font-size:11px;background:var(--bg2);padding:1px 7px;border-radius:10px;color:var(--text2);font-weight:600}
+.bl-panel-actions{display:flex;gap:4px}
+.bl-action{background:none;border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:11px;color:var(--text2);cursor:pointer;font-family:var(--sans);transition:all .15s}
+.bl-action:hover{border-color:var(--gold);color:var(--gold)}
+
+.bl-group{margin-bottom:4px}
+.bl-group-header{display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;padding:5px 0;width:100%;text-align:left;font-size:13px;font-family:var(--sans)}
+.bl-group-header:hover{background:rgba(0,0,0,.02);border-radius:4px}
+.bl-caret{display:inline-block;width:0;height:0;border:4px solid transparent;border-left:5px solid var(--text2);transition:transform .15s;flex-shrink:0}
+.bl-group.open .bl-caret{transform:rotate(90deg)}
+.bl-source-name{color:var(--navy);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-mention-cat{font-size:10px;color:var(--text2);background:var(--bg2);padding:0 5px;border-radius:8px;flex-shrink:0;margin-left:4px}
+.bl-snippets{display:none;padding:4px 0 4px 14px}
+.bl-group.open .bl-snippets{display:block}
+.bl-snippet{padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6;color:var(--text2);font-size:12px}
+.bl-snippet:last-child{border-bottom:none}
+.bl-go-link{display:inline-block;font-size:11px;color:var(--link);text-decoration:none;padding:4px 0 2px;font-weight:600;transition:color .15s}
+.bl-go-link:hover{color:var(--gold);text-decoration:underline}
+
+.hero-section{position:relative;padding:72px 48px 56px;max-width:900px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .6s ease forwards}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--serif);font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.25;letter-spacing:-1px;color:var(--navy);margin-bottom:6px;opacity:0;animation:fadeUp .6s ease .1s forwards}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{font-size:17px;color:var(--text2);line-height:1.8;margin-top:16px;max-width:640px;font-family:var(--serif);font-weight:400;opacity:0;animation:fadeUp .6s ease .2s forwards}
+.hero-sub b{color:var(--navy);font-weight:700}
+
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:900px;margin:0 auto 48px;padding:0 48px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);opacity:0;animation:fadeUp .6s ease .3s forwards}
+.stat-item{text-align:center;padding:28px 12px;position:relative;transition:background .3s;text-decoration:none;color:inherit}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--border)}
+.stat-item:hover{background:var(--gold-glow)}
+.stat-num{font-family:var(--serif);font-size:42px;font-weight:900;color:var(--navy);line-height:1;margin-bottom:6px;letter-spacing:-2px}
+.stat-label{font-size:13px;color:var(--text2);font-weight:500;letter-spacing:.5px}
+
+.main-inner{max-width:900px;padding:0 48px 80px;margin:0 auto}
+
+.nav-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:56px;opacity:0;animation:fadeUp .6s ease .4s forwards}
+.nav-card{position:relative;padding:24px 16px 22px;background:var(--card);border:1px solid var(--border);border-radius:14px;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);overflow:hidden;display:block;color:inherit}
+.nav-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);opacity:0;transition:opacity .3s}
+.nav-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08);border-color:var(--gold-light)}
+.nav-card:hover::before{opacity:1}
+.nav-card-icon{font-size:28px;margin-bottom:10px;display:block;line-height:1}
+.nav-card-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.nav-card-sub{font-size:12px;color:var(--text2);line-height:1.5}
+.nav-card-arrow{position:absolute;bottom:16px;right:16px;font-size:16px;color:var(--border);transition:all .3s}
+.nav-card:hover .nav-card-arrow{color:var(--gold);transform:translateX(4px)}
+
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);white-space:nowrap}
+.section-count{font-size:12px;color:var(--gold);font-weight:600;background:var(--gold-glow);padding:3px 10px;border-radius:12px;white-space:nowrap}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--card);border:1px solid var(--border);border-radius:24px;font-size:14px;color:var(--text);text-decoration:none;transition:all .25s cubic-bezier(.4,0,.2,1);font-weight:500}
+.tag:hover{border-color:var(--gold);color:var(--navy);box-shadow:0 4px 16px var(--gold-glow);transform:translateY(-2px)}
+.tag-n{font-size:11px;font-weight:700;color:#fff;background:var(--gold);padding:2px 8px;border-radius:10px;min-width:20px;text-align:center}
+.tag.tier-1{font-size:16px;padding:10px 22px;font-weight:700;border-color:var(--gold-light);background:linear-gradient(135deg,#FFFDF5,#FFF8E7)}
+.tag.tier-1 .tag-n{font-size:12px;padding:3px 10px;background:var(--gold)}
+.tag.tier-2{font-size:15px;padding:9px 20px;font-weight:600}
+
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.person-card{display:flex;flex-direction:column;align-items:center;padding:24px 16px 20px;background:var(--card);border:1px solid var(--border);border-radius:14px;text-decoration:none;transition:all .3s;text-align:center;color:inherit}
+.person-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06);border-color:var(--gold-light)}
+.person-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;color:var(--gold-light);font-family:var(--serif);font-weight:700;box-shadow:0 4px 12px rgba(26,35,50,.15)}
+.person-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.person-refs{font-size:12px;color:var(--text2)}
+
+.gold-divider{display:flex;align-items:center;gap:16px;margin:56px 0}
+.gold-divider::before,.gold-divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent)}
+.gold-divider-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+
+.footer-promo{position:relative;overflow:hidden;padding:40px;background:var(--navy);border-radius:20px;color:#fff}
+.footer-promo::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(184,134,11,.15),transparent 70%)}
+.promo-story{position:relative;z-index:1;min-width:0}
+.promo-story h3{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:12px;color:var(--gold-light)}
+.promo-story p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;margin:8px 0}
+.promo-story strong{color:var(--gold-light);font-weight:700}
+.promo-credit{margin-top:16px !important;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:13px !important}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section{opacity:0;animation:fadeUp .5s ease forwards}
+.section:nth-child(1){animation-delay:.45s}
+.section:nth-child(2){animation-delay:.55s}
+.section:nth-child(3){animation-delay:.65s}
+.section:nth-child(4){animation-delay:.75s}
+.section:nth-child(5){animation-delay:.85s}
+.section:nth-child(6){animation-delay:.95s}
+
+@media(max-width:1024px){
+  .main.has-backlinks{display:block}
+  .backlinks-panel{position:static;max-height:none;overflow-y:visible;border-left:none;border-top:1px solid var(--border);padding:24px 16px;margin-top:24px;max-width:820px}
+  .stats-row,.nav-cards{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{margin-left:0;max-width:100%}
+  .main::after{left:0}
+  .main.has-backlinks{display:block}
+  .article{padding:48px 16px 60px}
+  .backlinks-panel{padding:16px 12px;margin-top:16px}
+  .hero-section{padding:44px 20px 20px}
+  .hero-title{font-size:26px}
+  .hero-sub{font-size:14px;line-height:1.6;margin-top:10px}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0 16px;margin:0 0 20px}
+  .stat-item{padding:16px 4px}
+  .stat-num{font-size:28px;letter-spacing:-1px}
+  .stat-label{font-size:11px}
+  .main-inner{padding:0 20px 60px}
+  .nav-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px}
+  .nav-card{padding:18px 12px 16px}
+  .nav-card-icon{font-size:22px;margin-bottom:8px}
+  .nav-card-title{font-size:13px}
+  .nav-card-sub{font-size:11px}
+  .footer-promo{padding:24px 18px}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+  .fav-wrap{right:16px;top:12px}
+  .fav-btn{padding:6px 14px}
+  .fav-label{font-size:12px}
+}
+</style>
+</head>
+<body>
+<button class="hamburger" aria-label="菜单" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header"><a href="/fifa-worldcup-kg/index.html" class="logo">FIFA 世界杯知识图谱</a></div>
+  <div class="sidebar-nav">
+    <a href="/fifa-worldcup-kg/index.html" class="nav-link nav-home">🏆 首页</a>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>索引<span class="badge">5</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/index-pages/人物索引.html" class="nav-link" title="人物索引">人物索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/国家队索引.html" class="nav-link" title="国家队索引">国家队索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/核心概念索引.html" class="nav-link" title="核心概念索引">核心概念索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/经典比赛索引.html" class="nav-link" title="经典比赛索引">经典比赛索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/赛事总览.html" class="nav-link" title="赛事总览">赛事总览</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>赛事<span class="badge">23</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/tournaments/1930 乌拉圭世界杯.html" class="nav-link" title="1930 乌拉圭世界杯">1930 乌拉圭世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1934 意大利世界杯.html" class="nav-link" title="1934 意大利世界杯">1934 意大利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1938 法国世界杯.html" class="nav-link" title="1938 法国世界杯">1938 法国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1950 巴西世界杯.html" class="nav-link" title="1950 巴西世界杯">1950 巴西世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1954 瑞士世界杯.html" class="nav-link" title="1954 瑞士世界杯">1954 瑞士世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1958 瑞典世界杯.html" class="nav-link" title="1958 瑞典世界杯">1958 瑞典世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1962 智利世界杯.html" class="nav-link" title="1962 智利世界杯">1962 智利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1966 英格兰世界杯.html" class="nav-link" title="1966 英格兰世界杯">1966 英格兰世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1970 墨西哥世界杯.html" class="nav-link" title="1970 墨西哥世界杯">1970 墨西哥世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html" class="nav-link" title="1974 西德世界杯">1974 西德世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1978 阿根廷世界杯.html" class="nav-link" title="1978 阿根廷世界杯">1978 阿根廷世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1982 西班牙世界杯.html" class="nav-link" title="1982 西班牙世界杯">1982 西班牙世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1986 墨西哥世界杯.html" class="nav-link" title="1986 墨西哥世界杯">1986 墨西哥世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1990 意大利世界杯.html" class="nav-link" title="1990 意大利世界杯">1990 意大利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1994 美国世界杯.html" class="nav-link" title="1994 美国世界杯">1994 美国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1998 法国世界杯.html" class="nav-link" title="1998 法国世界杯">1998 法国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2002 韩日世界杯.html" class="nav-link" title="2002 韩日世界杯">2002 韩日世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2006 德国世界杯.html" class="nav-link" title="2006 德国世界杯">2006 德国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2010 南非世界杯.html" class="nav-link" title="2010 南非世界杯">2010 南非世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2014 巴西世界杯.html" class="nav-link" title="2014 巴西世界杯">2014 巴西世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2018 俄罗斯世界杯.html" class="nav-link" title="2018 俄罗斯世界杯">2018 俄罗斯世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2022 卡塔尔世界杯.html" class="nav-link" title="2022 卡塔尔世界杯">2022 卡塔尔世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2026 美加墨世界杯.html" class="nav-link" title="2026 美加墨世界杯">2026 美加墨世界杯</a>
+  </div>
+</div>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>经典比赛<span class="badge">10</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/matches/1950 马拉卡纳打击.html" class="nav-link" title="1950 马拉卡纳打击">1950 马拉卡纳打击</a>
+    <a href="/fifa-worldcup-kg/matches/1954 伯尔尼奇迹.html" class="nav-link" title="1954 伯尔尼奇迹">1954 伯尔尼奇迹</a>
+    <a href="/fifa-worldcup-kg/matches/1966 决赛.html" class="nav-link" title="1966 决赛">1966 决赛</a>
+    <a href="/fifa-worldcup-kg/matches/1970 世纪之战 意大利-德国.html" class="nav-link" title="1970 世纪之战 意大利-德国">1970 世纪之战 意大利-德国</a>
+    <a href="/fifa-worldcup-kg/matches/1970 决赛 巴西-意大利.html" class="nav-link" title="1970 决赛 巴西-意大利">1970 决赛 巴西-意大利</a>
+    <a href="/fifa-worldcup-kg/matches/1982 巴西-意大利.html" class="nav-link" title="1982 巴西-意大利">1982 巴西-意大利</a>
+    <a href="/fifa-worldcup-kg/matches/1986 上帝之手与世纪进球.html" class="nav-link" title="1986 上帝之手与世纪进球">1986 上帝之手与世纪进球</a>
+    <a href="/fifa-worldcup-kg/matches/1990 决赛 西德-阿根廷.html" class="nav-link" title="1990 决赛 西德-阿根廷">1990 决赛 西德-阿根廷</a>
+    <a href="/fifa-worldcup-kg/matches/2006 决赛与齐祖头槌.html" class="nav-link active" title="2006 决赛与齐祖头槌">2006 决赛与齐祖头槌</a>
+    <a href="/fifa-worldcup-kg/matches/2022 决赛 阿根廷-法国.html" class="nav-link" title="2022 决赛 阿根廷-法国">2022 决赛 阿根廷-法国</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>战术与规则<span class="badge">25</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/concepts/3-5-2 阵型.html" class="nav-link" title="3-5-2 阵型">3-5-2 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/424 阵型.html" class="nav-link" title="424 阵型">424 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/433 阵型.html" class="nav-link" title="433 阵型">433 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/442 阵型.html" class="nav-link" title="442 阵型">442 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html" class="nav-link" title="Gegenpressing">Gegenpressing</a>
+    <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html" class="nav-link" title="Tiki-Taka">Tiki-Taka</a>
+    <a href="/fifa-worldcup-kg/concepts/VAR.html" class="nav-link" title="VAR">VAR</a>
+    <a href="/fifa-worldcup-kg/concepts/WM 阵型.html" class="nav-link" title="WM 阵型">WM 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/东道主魔咒.html" class="nav-link" title="东道主魔咒">东道主魔咒</a>
+    <a href="/fifa-worldcup-kg/concepts/假 9 号.html" class="nav-link" title="假 9 号">假 9 号</a>
+    <a href="/fifa-worldcup-kg/concepts/全攻全守足球.html" class="nav-link" title="全攻全守足球">全攻全守足球</a>
+    <a href="/fifa-worldcup-kg/concepts/加时赛与金球银球.html" class="nav-link" title="加时赛与金球银球">加时赛与金球银球</a>
+    <a href="/fifa-worldcup-kg/concepts/卫冕魔咒.html" class="nav-link" title="卫冕魔咒">卫冕魔咒</a>
+    <a href="/fifa-worldcup-kg/concepts/小组赛积分制.html" class="nav-link" title="小组赛积分制">小组赛积分制</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 16 队.html" class="nav-link" title="扩军 16 队">扩军 16 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 24 队.html" class="nav-link" title="扩军 24 队">扩军 24 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 32 队.html" class="nav-link" title="扩军 32 队">扩军 32 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 48 队.html" class="nav-link" title="扩军 48 队">扩军 48 队</a>
+    <a href="/fifa-worldcup-kg/concepts/换人名额.html" class="nav-link" title="换人名额">换人名额</a>
+    <a href="/fifa-worldcup-kg/concepts/点球大战.html" class="nav-link" title="点球大战">点球大战</a>
+    <a href="/fifa-worldcup-kg/concepts/自由人.html" class="nav-link" title="自由人">自由人</a>
+    <a href="/fifa-worldcup-kg/concepts/补时严格化.html" class="nav-link" title="补时严格化">补时严格化</a>
+    <a href="/fifa-worldcup-kg/concepts/越位规则演变.html" class="nav-link" title="越位规则演变">越位规则演变</a>
+    <a href="/fifa-worldcup-kg/concepts/链式防守.html" class="nav-link" title="链式防守">链式防守</a>
+    <a href="/fifa-worldcup-kg/concepts/黄牌红牌制.html" class="nav-link" title="黄牌红牌制">黄牌红牌制</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>国家队<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/teams/乌拉圭队.html" class="nav-link" title="乌拉圭队">乌拉圭队</a>
+    <a href="/fifa-worldcup-kg/teams/克罗地亚队.html" class="nav-link" title="克罗地亚队">克罗地亚队</a>
+    <a href="/fifa-worldcup-kg/teams/巴西队.html" class="nav-link" title="巴西队">巴西队</a>
+    <a href="/fifa-worldcup-kg/teams/德国队.html" class="nav-link" title="德国队">德国队</a>
+    <a href="/fifa-worldcup-kg/teams/意大利队.html" class="nav-link" title="意大利队">意大利队</a>
+    <a href="/fifa-worldcup-kg/teams/摩洛哥队.html" class="nav-link" title="摩洛哥队">摩洛哥队</a>
+    <a href="/fifa-worldcup-kg/teams/法国队.html" class="nav-link" title="法国队">法国队</a>
+    <a href="/fifa-worldcup-kg/teams/英格兰队.html" class="nav-link" title="英格兰队">英格兰队</a>
+    <a href="/fifa-worldcup-kg/teams/荷兰队.html" class="nav-link" title="荷兰队">荷兰队</a>
+    <a href="/fifa-worldcup-kg/teams/葡萄牙队.html" class="nav-link" title="葡萄牙队">葡萄牙队</a>
+    <a href="/fifa-worldcup-kg/teams/西班牙队.html" class="nav-link" title="西班牙队">西班牙队</a>
+    <a href="/fifa-worldcup-kg/teams/阿根廷队.html" class="nav-link" title="阿根廷队">阿根廷队</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>人物<span class="badge">18</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/players/克鲁伊夫.html" class="nav-link" title="克鲁伊夫">克鲁伊夫</a>
+    <a href="/fifa-worldcup-kg/players/加林查.html" class="nav-link" title="加林查">加林查</a>
+    <a href="/fifa-worldcup-kg/players/博斯克.html" class="nav-link" title="博斯克">博斯克</a>
+    <a href="/fifa-worldcup-kg/players/姆巴佩.html" class="nav-link" title="姆巴佩">姆巴佩</a>
+    <a href="/fifa-worldcup-kg/players/尤西比奥.html" class="nav-link" title="尤西比奥">尤西比奥</a>
+    <a href="/fifa-worldcup-kg/players/巴乔.html" class="nav-link" title="巴乔">巴乔</a>
+    <a href="/fifa-worldcup-kg/players/普斯卡什.html" class="nav-link" title="普斯卡什">普斯卡什</a>
+    <a href="/fifa-worldcup-kg/players/梅西.html" class="nav-link" title="梅西">梅西</a>
+    <a href="/fifa-worldcup-kg/players/济科.html" class="nav-link" title="济科">济科</a>
+    <a href="/fifa-worldcup-kg/players/米歇尔斯.html" class="nav-link" title="米歇尔斯">米歇尔斯</a>
+    <a href="/fifa-worldcup-kg/players/罗纳尔多.html" class="nav-link" title="罗纳尔多">罗纳尔多</a>
+    <a href="/fifa-worldcup-kg/players/罗纳尔迪尼奥.html" class="nav-link" title="罗纳尔迪尼奥">罗纳尔迪尼奥</a>
+    <a href="/fifa-worldcup-kg/players/贝利.html" class="nav-link" title="贝利">贝利</a>
+    <a href="/fifa-worldcup-kg/players/贝肯鲍尔.html" class="nav-link" title="贝肯鲍尔">贝肯鲍尔</a>
+    <a href="/fifa-worldcup-kg/players/迪迪埃·德尚.html" class="nav-link" title="迪迪埃·德尚">迪迪埃·德尚</a>
+    <a href="/fifa-worldcup-kg/players/雅辛.html" class="nav-link" title="雅辛">雅辛</a>
+    <a href="/fifa-worldcup-kg/players/马拉多纳.html" class="nav-link" title="马拉多纳">马拉多纳</a>
+    <a href="/fifa-worldcup-kg/players/齐达内.html" class="nav-link" title="齐达内">齐达内</a>
+  </div>
+</div>
+<a href="/fifa-worldcup-kg/index-pages/更新日志.html" class="nav-link nav-changelog">📋 更新日志</a>
+
+  </div>
+</aside>
+<main class="main has-backlinks">
+<div class="main-content article"><div class="meta"><span class="type-badge type-比赛">比赛</span></div>
+<h1 id="2006">2006 决赛与齐祖头槌 · 一记头槌的史诗谢幕</h1>
+<h2 id="_1">时空坐标</h2>
+<ul>
+<li><strong>日期</strong>：2006 年 7 月 9 日</li>
+<li><strong>赛事</strong>：<a href="/fifa-worldcup-kg/tournaments/2006 德国世界杯.html">2006 德国世界杯</a> 决赛</li>
+<li><strong>比分</strong>：<a href="/fifa-worldcup-kg/teams/意大利队.html">意大利队</a> 1-1 <a href="/fifa-worldcup-kg/teams/法国队.html">法国队</a> —— 加时 1-1 —— 点球 5-3</li>
+<li><strong>场地</strong>：奥林匹克体育场，柏林</li>
+</ul>
+<h2 id="_2">背景</h2>
+<p>2006 年决赛是史无前例的对决：<a href="/fifa-worldcup-kg/teams/意大利队.html">意大利队</a> 在赛前数月被 "Calciopoli" 假球丑闻撕裂，尤文图斯、米兰、拉齐奥、佛罗伦萨等多家俱乐部牵涉其中（尤文图斯本届赛事结束后被降级）。整支意大利国家队大半队员来自这些被调查俱乐部，士气一度被认为彻底崩溃。但主帅 利皮 利用这种"全国都在骂我们"的氛围，把球队凝聚成一个共同体——卡纳瓦罗、皮尔洛、托蒂、加图索、布冯、马特拉齐等组成新版意大利军团。</p>
+<p><a href="/fifa-worldcup-kg/teams/法国队.html">法国队</a> 这边主角是 34 岁的 <a href="/fifa-worldcup-kg/players/齐达内.html">齐达内</a>——他在赛前已宣布世界杯结束就退役。1998 年法国主场夺冠的核心阵容（齐达内、亨利、维埃拉、马克莱莱、图拉姆）如今多已 30 岁以上，整届世界杯也是这套老兵阵容的最后一舞。法国小组赛 0-0 瑞士、1-1 韩国、2-0 多哥跌跌撞撞出线，但淘汰赛突然爆发：1/8 决赛 3-1 西班牙、八强 1-0 巴西（齐达内一传亨利绝杀）、半决赛 1-0 葡萄牙（齐达内点球）。齐达内在 34 岁打出了职业生涯最后一波惊人的状态。</p>
+<p>意大利的进军路线：小组赛 2-0 加纳、1-1 美国、2-0 捷克，1/8 决赛 1-0 澳大利亚（91 分钟争议点球），八强 3-0 乌克兰，半决赛 2-0 德国（加时格罗索 + 皮耶罗破门）。布冯整届赛事 6 场不失球。</p>
+<h2 id="_3">比赛经过</h2>
+<p>7 月 9 日，柏林奥林匹克体育场。这座体育场承载着复杂的历史——1936 年奥运会的主场地——如今要见证一场足球史上最戏剧性的决赛。</p>
+<p>第 7 分钟，法国就拿到点球。马特拉齐对 <a href="/fifa-worldcup-kg/players/齐达内.html">齐达内</a> 助跑后的传中球做出干扰动作，主裁判霍拉西奥·埃利松多（阿根廷）判罚点球。齐达内主罚，他用了一种极其大胆的踢法——"汤匙球"（Panenka），球碰横梁内侧弹入网内。1-0。这是齐达内职业生涯第 50 多个国际进球，也是他最后一个进球。</p>
+<p>第 19 分钟，意大利扳平。皮尔洛角球开到禁区，马尔科·马特拉齐——一个中卫，禁区内头球冲顶破门，1-1。马特拉齐之前是因为防守球员受伤临时进入首发名单的，这是他整届赛事第 2 个头球进球。</p>
+<p>之后两队你来我往。第 35 分钟左右托尼一次头球击中横梁，法国数次反击未能转化为进球。第 62 分钟亨利头球被布冯神勇扑出。</p>
+<p>进入加时赛后法国占据微弱优势，齐达内在第 104 分钟一次头球被布冯——后来他自己说"我职业生涯最重要的一次扑救"——单手托出横梁。</p>
+<h3 id="110">第 110 分钟：那记头槌</h3>
+<p>加时下半场进行到第 110 分钟。一次普通的攻防转换中，齐达内在中圈附近，马特拉齐 紧贴他防守。两人有几句简短的对话——电视镜头无法捕捉具体内容。</p>
+<p>齐达内向前走了几步，然后突然转身，用头部直接顶向马特拉齐胸口正中。马特拉齐应声倒地。</p>
+<p>主裁判埃利松多并未直接看到犯规动作，但第四官员通过场边监视器看到了——这一介入方式当时仍是 <a href="/fifa-worldcup-kg/concepts/VAR.html">VAR</a> 引入前的灰色地带。经过短暂沟通，主裁判走向齐达内，出示红牌。</p>
+<p>齐达内默默走出球场，从大力神杯前 2 米走过——那个画面成为足球史上最 iconic 的镜头之一：一个传奇球员在职业生涯最后一场比赛、距离冠军奖杯几米远、低头走过、再没回头。法国国旗在背景里随风飘动。</p>
+<p>关于"齐达内为什么顶他"，事后调查持续多年：<br />
+- 马特拉齐第一次（2006 年）声明只是说"我宁愿你妹妹"——具体内容含糊<br />
+- 2010 年马特拉齐接受意大利媒体采访承认确实辱骂了齐达内的姐姐（齐达内的姐姐患癌症）<br />
+- 齐达内自己 2006 年只说"他多次侮辱我母亲和姐姐，三次"，从未具体引用马特拉齐的话<br />
+- FIFA 此后对两人都罚款 + 禁赛（齐达内 3 场禁赛 + 7500 欧元罚款 / 马特拉齐 2 场禁赛 + 5000 欧元罚款）</p>
+<p>法国剩下 10 人 + 关键球员场上缺席，进入点球大战。</p>
+<h3 id="_4">点球大战</h3>
+<p>点球依次：<br />
+- 法国 1: 维尔托德 ✓<br />
+- 意大利 1: 皮尔洛 ✓<br />
+- 法国 2: 特雷泽盖 ✗（击中横梁）<br />
+- 意大利 2: 马特拉齐 ✓<br />
+- 法国 3: 阿比达尔 ✓<br />
+- 意大利 3: 德罗西 ✓<br />
+- 法国 4: 萨尼奥尔 ✓<br />
+- 意大利 4: 德尔皮耶罗 ✓<br />
+- 法国 5: —<br />
+- 意大利 5: 格罗索 ✓</p>
+<p>5-3，意大利夺得第四个世界杯冠军。</p>
+<p>法国点球失利的关键就是特雷泽盖那个击中横梁的点球——成为他职业生涯的伤疤。布冯在点球大战中没有扑出任何一个，但他凭借常规时间和加时的多次关键扑救拿到了当届赛事最佳门将"亚辛奖"。</p>
+<h2 id="_5">关键人物表现</h2>
+<ul>
+<li>法比奥·卡纳瓦罗：意大利队长 + 中卫，整届赛事被誉为"史上最强后卫表现"，赛后获 2006 年金球奖（年度世界足球先生）</li>
+<li>詹路易吉·布冯：意大利门将，整届赛事 6 场不失球（第一球马特拉齐自摆乌龙不算，决赛唯一失球是点球）</li>
+<li>安德烈亚·皮尔洛：意大利节拍器，全场最佳传球者</li>
+<li>马尔科·马特拉齐：1 球（扳平球）+ 言语挑衅 + 点球大战命中——决赛三个关键瞬间他都在</li>
+<li><a href="/fifa-worldcup-kg/players/齐达内.html">齐达内</a>：1 球（点球）+ 红牌——人生最后一场比赛以最戏剧性方式结束</li>
+<li>蒂埃里·亨利：受伤换下，全场未能进球</li>
+<li>大卫·特雷泽盖：唯一罚失点球者</li>
+<li>法布里西奥·格罗索：罚入致胜点球</li>
+<li>利皮：意大利主帅，夺得他的第一个国家队大赛冠军</li>
+<li>雷蒙德·多梅内克：法国主帅</li>
+</ul>
+<h2 id="coup-de-boule">"Coup de boule"（头槌）的文化爆炸</h2>
+<p>齐达内顶马特拉齐这一镜头，在赛后的几周内成为全球流行文化现象：<br />
+- 法国 DJ 二人组组合 "La Plage" 推出歌曲 <em>Coup de Boule</em>，单周登顶法国排行榜<br />
+- 全球多家媒体以"the headbutt seen around the world"为标题<br />
+- 这一幕被列入大英博物馆的"21 世纪 100 个标志性瞬间"</p>
+<p>齐达内本人 2017 年接受 <em>L'Équipe</em> 采访时说："我不为那一记头槌道歉，但我为给孩子们留下的影响道歉。但如果时光倒流，我会做同样的事。"</p>
+<p>法国艺术家阿德尔·阿德斯梅斯 2012 年在卢浮宫前广场展出了一座 5 米高的青铜雕塑，名为 <em>Coup de tête</em>，雕塑就是齐达内顶马特拉齐的瞬间。这成为现代艺术与体育的边界跨越案例之一。</p>
+<h2 id="_6">历史意义</h2>
+<ul>
+<li>意大利第四个世界杯冠军，仅次于巴西（5 个）</li>
+<li><a href="/fifa-worldcup-kg/players/齐达内.html">齐达内</a> 史上最具争议同时也最 iconic 的退役瞬间——超过 <a href="/fifa-worldcup-kg/players/马拉多纳.html">马拉多纳</a> 1990 哭泣镜头、<a href="/fifa-worldcup-kg/players/贝利.html">贝利</a> 1970 三冠舞台</li>
+<li>"齐祖头槌"成为现代体育文化标志性瞬间，被多次进入艺术 / 学术讨论</li>
+<li>凯瑟琳娜（Calciopoli）丑闻反衬下意大利夺冠的戏剧张力</li>
+<li>马特拉齐 / 齐达内之争，让"球员场上语言挑衅"成为 FIFA 此后规则讨论焦点</li>
+</ul>
+<h2 id="_7">关键数据</h2>
+<ul>
+<li>进球：齐达内 7'（点球）；马特拉齐 19'</li>
+<li>点球大战：5-3 意大利</li>
+<li>主裁：霍拉西奥·埃利松多（阿根廷）</li>
+<li>红牌：齐达内 110'</li>
+<li>布冯整届世界杯：失球 2 个（1 个乌龙、1 个点球），常规时间运动战 0 失球</li>
+<li>齐达内职业生涯红牌总数：14 张（创世界足坛纪录之一）</li>
+</ul>
+<hr />
+<p><strong>相关条目</strong>：<br />
+- 国家队：<a href="/fifa-worldcup-kg/teams/意大利队.html">意大利队</a> <a href="/fifa-worldcup-kg/teams/法国队.html">法国队</a><br />
+- 球员：<a href="/fifa-worldcup-kg/players/齐达内.html">齐达内</a><br />
+- 主帅：利皮<br />
+- 赛事：<a href="/fifa-worldcup-kg/tournaments/2006 德国世界杯.html">2006 德国世界杯</a><br />
+- 概念：<a href="/fifa-worldcup-kg/concepts/点球大战.html">点球大战</a> <a href="/fifa-worldcup-kg/concepts/VAR.html">VAR</a> 金球奖（世界杯）</p></div><aside class="backlinks-panel">
+  <div class="bl-panel-header">
+    <h3 class="bl-panel-title">链接到本页 <span class="bl-count">11</span></h3>
+    <div class="bl-panel-actions">
+      <button class="bl-action bl-expand-all">展开</button>
+      <button class="bl-action bl-collapse-all">折叠</button>
+    </div>
+  </div>
+  <div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1994 美国世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…尺天涯"图腾，但巴乔那张抱头的孤独剪影至今仍是最被引用的一张。  点球大战 决出冠军在世界杯史上首次发生，此后 2006 决赛与齐祖头槌 也由点球决出——它让世界杯的最后悬念被更尖锐的设计替代。FIFA 在 1994 后认真讨论过"金球制"加时（首入金球者…</div>
+    <a href="/fifa-worldcup-kg/tournaments/1994 美国世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">2006 德国世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…mmermärchen），是一场让德国国家形象在战后被重新定义的大型公共活动；它同时也是 齐达内 退役谢幕之战、2006 决赛与齐祖头槌 留下的世界杯史最经典定格之一，以及 意大利队 历经"电话门"之耻后绝地反击拿下队史第四冠的传奇。  ## 背景…</div>
+    <a href="/fifa-worldcup-kg/tournaments/2006 德国世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">扩军 32 队</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…国世界杯]] - 32 队第三届，意大利第四冠 - 决赛：意大利点球 5-3 法国，齐达内 头撞马特拉齐被红牌（2006 决赛与齐祖头槌）  ### 2010 南非世界杯 - 32 队第四届，非洲首办 - 西班牙首冠（Tiki-Taka 巅…</div>
+    <a href="/fifa-worldcup-kg/concepts/扩军 32 队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">点球大战</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…]] 决赛：巴西 0-0（点球 3-2）意大利。巴乔 最后一球射飞越过横梁，跪地痛哭——足球史上最悲壮镜头 - 2006 决赛与齐祖头槌：意大利 1-1（点球 5-3）法国，特雷泽盖 罚中横梁 - 2022 决赛 阿根廷-法国：阿根廷 3-…</div>
+    <a href="/fifa-worldcup-kg/concepts/点球大战.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">黄牌红牌制</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…2002：2002 韩日世界杯 贝克汉姆 因不服判罚被多次黄牌成为话题 - 2006：2006 决赛与齐祖头槌 齐达内 头顶马特拉齐被红牌罚下，足球史上最戏剧化的红牌时刻 - 2010 之后：VAR 介入后红牌判罚…</div>
+    <a href="/fifa-worldcup-kg/concepts/黄牌红牌制.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">意大利队</span>
+    <span class="bl-mention-cat">国家队</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…| 16 强 | 2002 韩国-意大利 争议加时 | | 2006 德国世界杯 | 冠军 | 2006 决赛与齐祖头槌 点球胜法国 | | 2010 南非世界杯 | 小组赛 | 卫冕惨败 | | 2014 巴西世界杯 |…</div>
+    <a href="/fifa-worldcup-kg/teams/意大利队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">法国队</span>
+    <span class="bl-mention-cat">国家队</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…| | 2002 韩日世界杯 | 小组赛 | 卫冕崩盘出局 | | 2006 德国世界杯 | 亚军 | 2006 决赛与齐祖头槌 | | 2010 南非世界杯 | 小组赛 | 内讧罢训 | | 2014 巴西世界杯 | 八强 | |…</div>
+    <a href="/fifa-worldcup-kg/teams/法国队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">巴乔</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…马拉多纳 式的争议天才——他是最干净的失败者。1994 之后整整 12 年，意大利再没踢进过世界杯决赛，直到 2006 柏林 卡纳瓦罗 的钢铁防线终结这一段空白。但当意大利人想起 1990 年代的记忆时，第一张闪回的图永远是那条马尾辫。…</div>
+    <a href="/fifa-worldcup-kg/players/巴乔.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">齐达内</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…赛|1998 巴黎]] 决赛上半场的两记头球破门，让 法国队 第一次捧起 大力神杯；2006 柏林 决赛加时阶段那记顶向马特拉齐胸口的头槌，让他在职业生涯最后 10 分钟以红牌方式离场。同一动作，两种走向，足球史上没有…</div>
+    <a href="/fifa-worldcup-kg/players/齐达内.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">经典比赛索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…打入 - 1982 巴西-意大利 · 2-3 · "足球死了那一天" · 济科 黄金中场被罗西击碎 - 2006 决赛与齐祖头槌 · 加时红牌告别 · 足球史最 iconic 谢幕  ## 史诗型（把决赛踢成一部电影）  - 1966 决赛…</div>
+    <a href="/fifa-worldcup-kg/index-pages/经典比赛索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">赛事总览</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…巴西 | 首次亚洲 / 罗纳尔多 救赎 8 球 | | 2006 德国世界杯 | 德国 | 意大利 | 2006 决赛与齐祖头槌 | | 2010 南非世界杯 | 南非 | 西班牙 | 首次非洲 / Tiki-Taka | | [[…</div>
+    <a href="/fifa-worldcup-kg/index-pages/赛事总览.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+
+</aside>
+
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-title').forEach(function(el) {
+    el.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.bl-group-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      this.closest('.bl-group').classList.toggle('open');
+    });
+  });
+
+  var favBtn = document.getElementById('fav-btn');
+  var favPop = document.getElementById('fav-pop');
+  if (favBtn && favPop) {
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    var key = isMac ? '⌘ + D' : 'Ctrl + D';
+    favPop.innerHTML =
+      '按 <kbd>' + key + '</kbd> 收藏本页到浏览器书签' +
+      '<button class="fav-pop-copy" id="fav-pop-copy">复制本页链接</button>';
+
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      favPop.classList.toggle('show');
+    });
+    document.addEventListener('click', function(e) {
+      if (!favPop.contains(e.target) && e.target !== favBtn) {
+        favPop.classList.remove('show');
+      }
+    });
+
+    var copyBtn = document.getElementById('fav-pop-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          copyBtn.textContent = '✓ 已复制';
+          copyBtn.classList.add('copied');
+          setTimeout(function() {
+            copyBtn.textContent = '复制本页链接';
+            copyBtn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.bl-expand-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.add('open');
+      });
+    });
+  });
+  document.querySelectorAll('.bl-collapse-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.remove('open');
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

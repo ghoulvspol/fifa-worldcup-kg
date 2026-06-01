@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全攻全守足球 - FIFA 世界杯知识图谱</title>
+<link rel="icon" type="image/svg+xml" href="/fifa-worldcup-kg/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#FAF7F2;
+  --bg2:#F3EDE4;
+  --text:#1B1B18;
+  --text2:#6B6560;
+  --gold:#B8860B;
+  --gold-light:#D4A843;
+  --gold-glow:rgba(184,134,11,.12);
+  --navy:#1A2332;
+  --navy-light:#2C3E50;
+  --cream:#FFF8EE;
+  --border:#E0D6C8;
+  --card:#FFFFFF;
+  --link:#8B5E0B;
+  --serif:'Noto Serif SC','Crimson Pro',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --sidebar-w:260px;
+}
+
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);display:flex;min-height:100vh;line-height:1.8;-webkit-font-smoothing:antialiased}
+
+.sidebar{width:var(--sidebar-w);background:var(--navy);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sidebar-header{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#fff;font-size:17px;font-weight:700;text-decoration:none;letter-spacing:.5px;font-family:var(--serif);display:block}
+.logo:hover{color:var(--gold-light)}
+
+.sidebar-nav{flex:1;padding:8px 0;overflow-y:auto;display:flex;flex-direction:column;height:100%}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+
+.nav-link{display:block;padding:6px 16px;color:#cbd5e1;text-decoration:none;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid transparent;transition:all .15s}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{color:#fff;background:rgba(184,134,11,.15);border-left-color:var(--gold);font-weight:600}
+.nav-home{font-size:14px;padding:10px 16px;font-weight:500;margin-bottom:4px}
+.nav-changelog{margin-top:auto;padding:14px 16px;font-size:12px;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.08)}
+.nav-changelog:hover{color:rgba(255,255,255,.7)}
+.nav-changelog.active{color:var(--gold-light)}
+
+.nav-group{margin-bottom:2px}
+.nav-group-title{padding:8px 16px;color:#cbd5e1;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none;transition:color .15s}
+.nav-group-title:hover{color:#fff}
+.caret{display:inline-block;width:0;height:0;border-left:5px solid #cbd5e1;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s}
+.nav-group.open .nav-group-title .caret{transform:rotate(90deg);border-left-color:#fff}
+.nav-group-title .badge{margin-left:auto;background:rgba(255,255,255,.1);color:#cbd5e1;font-size:11px;padding:1px 6px;border-radius:8px;font-weight:400}
+.nav-group-items{display:none;padding-left:8px}
+.nav-group.open .nav-group-items{display:block}
+
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--navy);color:#fff;border:none;font-size:20px;padding:6px 10px;border-radius:6px;cursor:pointer}
+
+.main{margin-left:max(var(--sidebar-w), calc((100vw - 1160px) / 2));flex:1;position:relative;max-width:1160px;padding:0}
+.main::after{content:'';position:fixed;top:0;left:var(--sidebar-w);right:0;bottom:0;pointer-events:none;opacity:.03;z-index:999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.fav-wrap{position:absolute;top:24px;right:48px;z-index:50}
+.fav-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--card);border:1px solid var(--border);border-radius:24px;color:var(--gold);font-size:16px;cursor:pointer;transition:all .25s;font-family:var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.fav-btn:hover{border-color:var(--gold);box-shadow:0 4px 16px var(--gold-glow);transform:translateY(-1px)}
+.fav-label{font-size:13px;color:var(--text2);font-weight:500}
+.fav-btn:hover .fav-label{color:var(--gold)}
+.fav-pop{display:none;position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:0 8px 32px rgba(0,0,0,.12);font-size:13px;min-width:240px;z-index:51;color:var(--text);line-height:1.6}
+.fav-pop.show{display:block}
+.fav-pop kbd{background:var(--bg2);padding:2px 7px;border-radius:4px;font-size:12px;border:1px solid var(--border);font-family:var(--sans);color:var(--navy);font-weight:600}
+.fav-pop-copy{display:block;width:100%;margin-top:10px;padding:8px 0;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:12px;cursor:pointer;text-align:center;transition:all .15s;font-family:var(--sans)}
+.fav-pop-copy:hover{border-color:var(--gold);color:var(--gold)}
+.fav-pop-copy.copied{background:#ecfdf5;border-color:#6ee7b7;color:#059669}
+
+.article.changelog h2{border-bottom-color:var(--gold);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.version{display:inline-flex;align-items:center;background:var(--gold);color:#fff;font-size:13px;font-weight:700;padding:3px 11px;border-radius:6px;font-family:var(--sans);letter-spacing:.3px}
+.changelog-date{font-size:14px;color:var(--text2);font-weight:500;font-family:var(--sans)}
+.change-list{list-style:none;padding:0;margin:16px 0}
+.change-list li{padding:10px 0 10px 18px;position:relative;border-bottom:1px solid var(--border);font-size:14px;line-height:1.75}
+.change-list li:last-child{border-bottom:none}
+.change-list li::before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.change-type{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;color:#fff;font-weight:600;margin-right:8px;font-family:var(--sans);vertical-align:1px;letter-spacing:.2px}
+.change-type.feat{background:#059669}
+.change-type.fix{background:#dc2626}
+.change-type.plan{background:#3b82f6}
+.change-list li strong{color:var(--navy);font-weight:700}
+
+.article{max-width:820px;padding:48px 48px 80px}
+.meta{font-size:13px;color:var(--text2);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.type-badge{font-size:11px;padding:2px 8px;border-radius:4px;color:#fff;font-weight:600}
+.type-赛事{background:#1A6B7C}
+.type-概念{background:#7C5E2A}
+.type-国家队{background:#2A6B4F}
+.type-人物{background:#8B2F2F}
+.type-比赛{background:#5E4A8B}
+.type-索引{background:#6B6560}
+
+.article h1{font-family:var(--serif);font-size:28px;line-height:1.3;margin-bottom:24px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.article h2{font-family:var(--serif);font-size:21px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);font-weight:700;color:var(--navy)}
+.article h3{font-family:var(--serif);font-size:17px;margin:24px 0 10px;font-weight:600;color:var(--navy-light)}
+.article p{margin:10px 0}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{margin:4px 0}
+.article a{color:var(--link);text-decoration:none;background:linear-gradient(to bottom,transparent 60%,var(--gold-glow) 60%);transition:background .2s}
+.article a:hover{background:linear-gradient(to bottom,transparent 40%,rgba(184,134,11,.2) 40%)}
+.article blockquote{background:var(--cream);border-left:4px solid var(--gold);padding:14px 20px;margin:16px 0;border-radius:0 8px 8px 0;font-style:italic;color:#5C4813;font-family:var(--serif)}
+.article blockquote p{margin:0}
+.article blockquote a{background:none;color:var(--gold)}
+.article blockquote a:hover{text-decoration:underline}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+.article th{background:var(--bg2);font-weight:600;color:var(--navy)}
+.article strong{font-weight:700}
+.article hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+.article code{background:var(--bg2);padding:2px 6px;border-radius:3px;font-size:13px;font-family:'SF Mono',Menlo,Consolas,monospace;color:#5C4813}
+
+.main.has-backlinks{display:grid;grid-template-columns:minmax(0,820px) 280px;gap:0 24px;max-width:1160px}
+.main-content{min-width:0}
+
+.backlinks-panel{grid-column:2;grid-row:1/-1;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:24px 0 24px 20px;border-left:1px solid var(--border);font-size:13px;align-self:start}
+.backlinks-panel::-webkit-scrollbar{width:3px}
+.backlinks-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.bl-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bl-panel-title{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.bl-count{font-size:11px;background:var(--bg2);padding:1px 7px;border-radius:10px;color:var(--text2);font-weight:600}
+.bl-panel-actions{display:flex;gap:4px}
+.bl-action{background:none;border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:11px;color:var(--text2);cursor:pointer;font-family:var(--sans);transition:all .15s}
+.bl-action:hover{border-color:var(--gold);color:var(--gold)}
+
+.bl-group{margin-bottom:4px}
+.bl-group-header{display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;padding:5px 0;width:100%;text-align:left;font-size:13px;font-family:var(--sans)}
+.bl-group-header:hover{background:rgba(0,0,0,.02);border-radius:4px}
+.bl-caret{display:inline-block;width:0;height:0;border:4px solid transparent;border-left:5px solid var(--text2);transition:transform .15s;flex-shrink:0}
+.bl-group.open .bl-caret{transform:rotate(90deg)}
+.bl-source-name{color:var(--navy);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-mention-cat{font-size:10px;color:var(--text2);background:var(--bg2);padding:0 5px;border-radius:8px;flex-shrink:0;margin-left:4px}
+.bl-snippets{display:none;padding:4px 0 4px 14px}
+.bl-group.open .bl-snippets{display:block}
+.bl-snippet{padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6;color:var(--text2);font-size:12px}
+.bl-snippet:last-child{border-bottom:none}
+.bl-go-link{display:inline-block;font-size:11px;color:var(--link);text-decoration:none;padding:4px 0 2px;font-weight:600;transition:color .15s}
+.bl-go-link:hover{color:var(--gold);text-decoration:underline}
+
+.hero-section{position:relative;padding:72px 48px 56px;max-width:900px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .6s ease forwards}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--serif);font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.25;letter-spacing:-1px;color:var(--navy);margin-bottom:6px;opacity:0;animation:fadeUp .6s ease .1s forwards}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{font-size:17px;color:var(--text2);line-height:1.8;margin-top:16px;max-width:640px;font-family:var(--serif);font-weight:400;opacity:0;animation:fadeUp .6s ease .2s forwards}
+.hero-sub b{color:var(--navy);font-weight:700}
+
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:900px;margin:0 auto 48px;padding:0 48px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);opacity:0;animation:fadeUp .6s ease .3s forwards}
+.stat-item{text-align:center;padding:28px 12px;position:relative;transition:background .3s;text-decoration:none;color:inherit}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--border)}
+.stat-item:hover{background:var(--gold-glow)}
+.stat-num{font-family:var(--serif);font-size:42px;font-weight:900;color:var(--navy);line-height:1;margin-bottom:6px;letter-spacing:-2px}
+.stat-label{font-size:13px;color:var(--text2);font-weight:500;letter-spacing:.5px}
+
+.main-inner{max-width:900px;padding:0 48px 80px;margin:0 auto}
+
+.nav-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:56px;opacity:0;animation:fadeUp .6s ease .4s forwards}
+.nav-card{position:relative;padding:24px 16px 22px;background:var(--card);border:1px solid var(--border);border-radius:14px;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);overflow:hidden;display:block;color:inherit}
+.nav-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);opacity:0;transition:opacity .3s}
+.nav-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08);border-color:var(--gold-light)}
+.nav-card:hover::before{opacity:1}
+.nav-card-icon{font-size:28px;margin-bottom:10px;display:block;line-height:1}
+.nav-card-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.nav-card-sub{font-size:12px;color:var(--text2);line-height:1.5}
+.nav-card-arrow{position:absolute;bottom:16px;right:16px;font-size:16px;color:var(--border);transition:all .3s}
+.nav-card:hover .nav-card-arrow{color:var(--gold);transform:translateX(4px)}
+
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);white-space:nowrap}
+.section-count{font-size:12px;color:var(--gold);font-weight:600;background:var(--gold-glow);padding:3px 10px;border-radius:12px;white-space:nowrap}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--card);border:1px solid var(--border);border-radius:24px;font-size:14px;color:var(--text);text-decoration:none;transition:all .25s cubic-bezier(.4,0,.2,1);font-weight:500}
+.tag:hover{border-color:var(--gold);color:var(--navy);box-shadow:0 4px 16px var(--gold-glow);transform:translateY(-2px)}
+.tag-n{font-size:11px;font-weight:700;color:#fff;background:var(--gold);padding:2px 8px;border-radius:10px;min-width:20px;text-align:center}
+.tag.tier-1{font-size:16px;padding:10px 22px;font-weight:700;border-color:var(--gold-light);background:linear-gradient(135deg,#FFFDF5,#FFF8E7)}
+.tag.tier-1 .tag-n{font-size:12px;padding:3px 10px;background:var(--gold)}
+.tag.tier-2{font-size:15px;padding:9px 20px;font-weight:600}
+
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.person-card{display:flex;flex-direction:column;align-items:center;padding:24px 16px 20px;background:var(--card);border:1px solid var(--border);border-radius:14px;text-decoration:none;transition:all .3s;text-align:center;color:inherit}
+.person-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06);border-color:var(--gold-light)}
+.person-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;color:var(--gold-light);font-family:var(--serif);font-weight:700;box-shadow:0 4px 12px rgba(26,35,50,.15)}
+.person-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.person-refs{font-size:12px;color:var(--text2)}
+
+.gold-divider{display:flex;align-items:center;gap:16px;margin:56px 0}
+.gold-divider::before,.gold-divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent)}
+.gold-divider-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+
+.footer-promo{position:relative;overflow:hidden;padding:40px;background:var(--navy);border-radius:20px;color:#fff}
+.footer-promo::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(184,134,11,.15),transparent 70%)}
+.promo-story{position:relative;z-index:1;min-width:0}
+.promo-story h3{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:12px;color:var(--gold-light)}
+.promo-story p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;margin:8px 0}
+.promo-story strong{color:var(--gold-light);font-weight:700}
+.promo-credit{margin-top:16px !important;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:13px !important}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section{opacity:0;animation:fadeUp .5s ease forwards}
+.section:nth-child(1){animation-delay:.45s}
+.section:nth-child(2){animation-delay:.55s}
+.section:nth-child(3){animation-delay:.65s}
+.section:nth-child(4){animation-delay:.75s}
+.section:nth-child(5){animation-delay:.85s}
+.section:nth-child(6){animation-delay:.95s}
+
+@media(max-width:1024px){
+  .main.has-backlinks{display:block}
+  .backlinks-panel{position:static;max-height:none;overflow-y:visible;border-left:none;border-top:1px solid var(--border);padding:24px 16px;margin-top:24px;max-width:820px}
+  .stats-row,.nav-cards{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{margin-left:0;max-width:100%}
+  .main::after{left:0}
+  .main.has-backlinks{display:block}
+  .article{padding:48px 16px 60px}
+  .backlinks-panel{padding:16px 12px;margin-top:16px}
+  .hero-section{padding:44px 20px 20px}
+  .hero-title{font-size:26px}
+  .hero-sub{font-size:14px;line-height:1.6;margin-top:10px}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0 16px;margin:0 0 20px}
+  .stat-item{padding:16px 4px}
+  .stat-num{font-size:28px;letter-spacing:-1px}
+  .stat-label{font-size:11px}
+  .main-inner{padding:0 20px 60px}
+  .nav-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px}
+  .nav-card{padding:18px 12px 16px}
+  .nav-card-icon{font-size:22px;margin-bottom:8px}
+  .nav-card-title{font-size:13px}
+  .nav-card-sub{font-size:11px}
+  .footer-promo{padding:24px 18px}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+  .fav-wrap{right:16px;top:12px}
+  .fav-btn{padding:6px 14px}
+  .fav-label{font-size:12px}
+}
+</style>
+</head>
+<body>
+<button class="hamburger" aria-label="菜单" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header"><a href="/fifa-worldcup-kg/index.html" class="logo">FIFA 世界杯知识图谱</a></div>
+  <div class="sidebar-nav">
+    <a href="/fifa-worldcup-kg/index.html" class="nav-link nav-home">🏆 首页</a>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>索引<span class="badge">5</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/index-pages/人物索引.html" class="nav-link" title="人物索引">人物索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/国家队索引.html" class="nav-link" title="国家队索引">国家队索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/核心概念索引.html" class="nav-link" title="核心概念索引">核心概念索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/经典比赛索引.html" class="nav-link" title="经典比赛索引">经典比赛索引</a>
+    <a href="/fifa-worldcup-kg/index-pages/赛事总览.html" class="nav-link" title="赛事总览">赛事总览</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>赛事<span class="badge">23</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/tournaments/1930 乌拉圭世界杯.html" class="nav-link" title="1930 乌拉圭世界杯">1930 乌拉圭世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1934 意大利世界杯.html" class="nav-link" title="1934 意大利世界杯">1934 意大利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1938 法国世界杯.html" class="nav-link" title="1938 法国世界杯">1938 法国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1950 巴西世界杯.html" class="nav-link" title="1950 巴西世界杯">1950 巴西世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1954 瑞士世界杯.html" class="nav-link" title="1954 瑞士世界杯">1954 瑞士世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1958 瑞典世界杯.html" class="nav-link" title="1958 瑞典世界杯">1958 瑞典世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1962 智利世界杯.html" class="nav-link" title="1962 智利世界杯">1962 智利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1966 英格兰世界杯.html" class="nav-link" title="1966 英格兰世界杯">1966 英格兰世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1970 墨西哥世界杯.html" class="nav-link" title="1970 墨西哥世界杯">1970 墨西哥世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html" class="nav-link" title="1974 西德世界杯">1974 西德世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1978 阿根廷世界杯.html" class="nav-link" title="1978 阿根廷世界杯">1978 阿根廷世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1982 西班牙世界杯.html" class="nav-link" title="1982 西班牙世界杯">1982 西班牙世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1986 墨西哥世界杯.html" class="nav-link" title="1986 墨西哥世界杯">1986 墨西哥世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1990 意大利世界杯.html" class="nav-link" title="1990 意大利世界杯">1990 意大利世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1994 美国世界杯.html" class="nav-link" title="1994 美国世界杯">1994 美国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/1998 法国世界杯.html" class="nav-link" title="1998 法国世界杯">1998 法国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2002 韩日世界杯.html" class="nav-link" title="2002 韩日世界杯">2002 韩日世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2006 德国世界杯.html" class="nav-link" title="2006 德国世界杯">2006 德国世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2010 南非世界杯.html" class="nav-link" title="2010 南非世界杯">2010 南非世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2014 巴西世界杯.html" class="nav-link" title="2014 巴西世界杯">2014 巴西世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2018 俄罗斯世界杯.html" class="nav-link" title="2018 俄罗斯世界杯">2018 俄罗斯世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2022 卡塔尔世界杯.html" class="nav-link" title="2022 卡塔尔世界杯">2022 卡塔尔世界杯</a>
+    <a href="/fifa-worldcup-kg/tournaments/2026 美加墨世界杯.html" class="nav-link" title="2026 美加墨世界杯">2026 美加墨世界杯</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>经典比赛<span class="badge">10</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/matches/1950 马拉卡纳打击.html" class="nav-link" title="1950 马拉卡纳打击">1950 马拉卡纳打击</a>
+    <a href="/fifa-worldcup-kg/matches/1954 伯尔尼奇迹.html" class="nav-link" title="1954 伯尔尼奇迹">1954 伯尔尼奇迹</a>
+    <a href="/fifa-worldcup-kg/matches/1966 决赛.html" class="nav-link" title="1966 决赛">1966 决赛</a>
+    <a href="/fifa-worldcup-kg/matches/1970 世纪之战 意大利-德国.html" class="nav-link" title="1970 世纪之战 意大利-德国">1970 世纪之战 意大利-德国</a>
+    <a href="/fifa-worldcup-kg/matches/1970 决赛 巴西-意大利.html" class="nav-link" title="1970 决赛 巴西-意大利">1970 决赛 巴西-意大利</a>
+    <a href="/fifa-worldcup-kg/matches/1982 巴西-意大利.html" class="nav-link" title="1982 巴西-意大利">1982 巴西-意大利</a>
+    <a href="/fifa-worldcup-kg/matches/1986 上帝之手与世纪进球.html" class="nav-link" title="1986 上帝之手与世纪进球">1986 上帝之手与世纪进球</a>
+    <a href="/fifa-worldcup-kg/matches/1990 决赛 西德-阿根廷.html" class="nav-link" title="1990 决赛 西德-阿根廷">1990 决赛 西德-阿根廷</a>
+    <a href="/fifa-worldcup-kg/matches/2006 决赛与齐祖头槌.html" class="nav-link" title="2006 决赛与齐祖头槌">2006 决赛与齐祖头槌</a>
+    <a href="/fifa-worldcup-kg/matches/2022 决赛 阿根廷-法国.html" class="nav-link" title="2022 决赛 阿根廷-法国">2022 决赛 阿根廷-法国</a>
+  </div>
+</div>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>战术与规则<span class="badge">25</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/concepts/3-5-2 阵型.html" class="nav-link" title="3-5-2 阵型">3-5-2 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/424 阵型.html" class="nav-link" title="424 阵型">424 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/433 阵型.html" class="nav-link" title="433 阵型">433 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/442 阵型.html" class="nav-link" title="442 阵型">442 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html" class="nav-link" title="Gegenpressing">Gegenpressing</a>
+    <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html" class="nav-link" title="Tiki-Taka">Tiki-Taka</a>
+    <a href="/fifa-worldcup-kg/concepts/VAR.html" class="nav-link" title="VAR">VAR</a>
+    <a href="/fifa-worldcup-kg/concepts/WM 阵型.html" class="nav-link" title="WM 阵型">WM 阵型</a>
+    <a href="/fifa-worldcup-kg/concepts/东道主魔咒.html" class="nav-link" title="东道主魔咒">东道主魔咒</a>
+    <a href="/fifa-worldcup-kg/concepts/假 9 号.html" class="nav-link" title="假 9 号">假 9 号</a>
+    <a href="/fifa-worldcup-kg/concepts/全攻全守足球.html" class="nav-link active" title="全攻全守足球">全攻全守足球</a>
+    <a href="/fifa-worldcup-kg/concepts/加时赛与金球银球.html" class="nav-link" title="加时赛与金球银球">加时赛与金球银球</a>
+    <a href="/fifa-worldcup-kg/concepts/卫冕魔咒.html" class="nav-link" title="卫冕魔咒">卫冕魔咒</a>
+    <a href="/fifa-worldcup-kg/concepts/小组赛积分制.html" class="nav-link" title="小组赛积分制">小组赛积分制</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 16 队.html" class="nav-link" title="扩军 16 队">扩军 16 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 24 队.html" class="nav-link" title="扩军 24 队">扩军 24 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 32 队.html" class="nav-link" title="扩军 32 队">扩军 32 队</a>
+    <a href="/fifa-worldcup-kg/concepts/扩军 48 队.html" class="nav-link" title="扩军 48 队">扩军 48 队</a>
+    <a href="/fifa-worldcup-kg/concepts/换人名额.html" class="nav-link" title="换人名额">换人名额</a>
+    <a href="/fifa-worldcup-kg/concepts/点球大战.html" class="nav-link" title="点球大战">点球大战</a>
+    <a href="/fifa-worldcup-kg/concepts/自由人.html" class="nav-link" title="自由人">自由人</a>
+    <a href="/fifa-worldcup-kg/concepts/补时严格化.html" class="nav-link" title="补时严格化">补时严格化</a>
+    <a href="/fifa-worldcup-kg/concepts/越位规则演变.html" class="nav-link" title="越位规则演变">越位规则演变</a>
+    <a href="/fifa-worldcup-kg/concepts/链式防守.html" class="nav-link" title="链式防守">链式防守</a>
+    <a href="/fifa-worldcup-kg/concepts/黄牌红牌制.html" class="nav-link" title="黄牌红牌制">黄牌红牌制</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>国家队<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/teams/乌拉圭队.html" class="nav-link" title="乌拉圭队">乌拉圭队</a>
+    <a href="/fifa-worldcup-kg/teams/克罗地亚队.html" class="nav-link" title="克罗地亚队">克罗地亚队</a>
+    <a href="/fifa-worldcup-kg/teams/巴西队.html" class="nav-link" title="巴西队">巴西队</a>
+    <a href="/fifa-worldcup-kg/teams/德国队.html" class="nav-link" title="德国队">德国队</a>
+    <a href="/fifa-worldcup-kg/teams/意大利队.html" class="nav-link" title="意大利队">意大利队</a>
+    <a href="/fifa-worldcup-kg/teams/摩洛哥队.html" class="nav-link" title="摩洛哥队">摩洛哥队</a>
+    <a href="/fifa-worldcup-kg/teams/法国队.html" class="nav-link" title="法国队">法国队</a>
+    <a href="/fifa-worldcup-kg/teams/英格兰队.html" class="nav-link" title="英格兰队">英格兰队</a>
+    <a href="/fifa-worldcup-kg/teams/荷兰队.html" class="nav-link" title="荷兰队">荷兰队</a>
+    <a href="/fifa-worldcup-kg/teams/葡萄牙队.html" class="nav-link" title="葡萄牙队">葡萄牙队</a>
+    <a href="/fifa-worldcup-kg/teams/西班牙队.html" class="nav-link" title="西班牙队">西班牙队</a>
+    <a href="/fifa-worldcup-kg/teams/阿根廷队.html" class="nav-link" title="阿根廷队">阿根廷队</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>人物<span class="badge">18</span></div>
+  <div class="nav-group-items">
+    <a href="/fifa-worldcup-kg/players/克鲁伊夫.html" class="nav-link" title="克鲁伊夫">克鲁伊夫</a>
+    <a href="/fifa-worldcup-kg/players/加林查.html" class="nav-link" title="加林查">加林查</a>
+    <a href="/fifa-worldcup-kg/players/博斯克.html" class="nav-link" title="博斯克">博斯克</a>
+    <a href="/fifa-worldcup-kg/players/姆巴佩.html" class="nav-link" title="姆巴佩">姆巴佩</a>
+    <a href="/fifa-worldcup-kg/players/尤西比奥.html" class="nav-link" title="尤西比奥">尤西比奥</a>
+    <a href="/fifa-worldcup-kg/players/巴乔.html" class="nav-link" title="巴乔">巴乔</a>
+    <a href="/fifa-worldcup-kg/players/普斯卡什.html" class="nav-link" title="普斯卡什">普斯卡什</a>
+    <a href="/fifa-worldcup-kg/players/梅西.html" class="nav-link" title="梅西">梅西</a>
+    <a href="/fifa-worldcup-kg/players/济科.html" class="nav-link" title="济科">济科</a>
+    <a href="/fifa-worldcup-kg/players/米歇尔斯.html" class="nav-link" title="米歇尔斯">米歇尔斯</a>
+    <a href="/fifa-worldcup-kg/players/罗纳尔多.html" class="nav-link" title="罗纳尔多">罗纳尔多</a>
+    <a href="/fifa-worldcup-kg/players/罗纳尔迪尼奥.html" class="nav-link" title="罗纳尔迪尼奥">罗纳尔迪尼奥</a>
+    <a href="/fifa-worldcup-kg/players/贝利.html" class="nav-link" title="贝利">贝利</a>
+    <a href="/fifa-worldcup-kg/players/贝肯鲍尔.html" class="nav-link" title="贝肯鲍尔">贝肯鲍尔</a>
+    <a href="/fifa-worldcup-kg/players/迪迪埃·德尚.html" class="nav-link" title="迪迪埃·德尚">迪迪埃·德尚</a>
+    <a href="/fifa-worldcup-kg/players/雅辛.html" class="nav-link" title="雅辛">雅辛</a>
+    <a href="/fifa-worldcup-kg/players/马拉多纳.html" class="nav-link" title="马拉多纳">马拉多纳</a>
+    <a href="/fifa-worldcup-kg/players/齐达内.html" class="nav-link" title="齐达内">齐达内</a>
+  </div>
+</div>
+<a href="/fifa-worldcup-kg/index-pages/更新日志.html" class="nav-link nav-changelog">📋 更新日志</a>
+
+  </div>
+</aside>
+<main class="main has-backlinks">
+<div class="main-content article"><div class="meta"><span class="type-badge type-概念">概念</span></div>
+<h1 id="total-football">全攻全守足球 · Total Football · 荷兰人改写足球的革命</h1>
+<h2 id="_1">定义与起源</h2>
+<p>全攻全守足球（Total Football，荷兰语 totaalvoetbal）是 1970 年代由荷兰阿贾克斯俱乐部和荷兰国家队所推行的足球哲学，核心理念是"任何场上球员都可以暂时占据其他球员的位置"。后卫可以前插当前锋，前锋可以回撤当中场，整个球队像液体一样在球场上流动。</p>
+<p>其思想源头可上溯至 1953 年匈牙利队对英格兰那场 6-3，再经阿贾克斯主帅雅克·维诺德（Jack Reynolds）、里努斯·米歇尔斯（<a href="/fifa-worldcup-kg/players/米歇尔斯.html">米歇尔斯</a>）和球员 <a href="/fifa-worldcup-kg/players/克鲁伊夫.html">克鲁伊夫</a> 的实践与发展，于 1970 年代达到巅峰。</p>
+<h2 id="_2">核心要义</h2>
+<h3 id="_3">位置自由流动</h3>
+<p>传统阵型把球员钉在固定区域，全攻全守反其道而行：每名球员都精通多个位置。后卫看到前面有空当，立即压上，由旁边的中场或对侧后卫填补他留下的空当。这要求所有球员具备同等的技术、视野与体能。</p>
+<h3 id="_4">高位逼抢与压缩空间</h3>
+<p>全攻全守的另一支柱是逼抢——把整支球队向前推 30 米，把对手压在他们自己的半场。一旦丢球，距离最近的球员立即就地反抢。这种空间压缩思路是后来 <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html">Gegenpressing</a> 的鼻祖。</p>
+<h3 id="_5">主动制造越位</h3>
+<p>后防线集体前压、协同造越位，把对手前锋"封"在越位线后。荷兰队在 <a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html">1974 西德世界杯</a> 多次用造越位化解危机，是当时最先进的造越位体系。</p>
+<h3 id="_6">控球即防守</h3>
+<p>持续控球既能创造机会，也是最安全的防守——对手没球，就无法进攻。这一思想后来被 <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html">Tiki-Taka</a> 推到极致。</p>
+<h2 id="_7">历史演变</h2>
+<ul>
+<li><strong>1965-1973</strong>：<a href="/fifa-worldcup-kg/players/米歇尔斯.html">米歇尔斯</a> 在阿贾克斯试验，连夺三届欧冠（1971、1972、1973）</li>
+<li><strong>1974</strong>：<a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html">1974 西德世界杯</a>，荷兰队闯入决赛但 1-2 负于西德（参见 1974 决赛）</li>
+<li><strong>1978</strong>：<a href="/fifa-worldcup-kg/players/克鲁伊夫.html">克鲁伊夫</a> 因家庭原因拒绝参加 <a href="/fifa-worldcup-kg/tournaments/1978 阿根廷世界杯.html">1978 阿根廷世界杯</a>，荷兰再次决赛失利</li>
+<li><strong>1988-1992</strong>：在巴塞罗那由 <a href="/fifa-worldcup-kg/players/克鲁伊夫.html">克鲁伊夫</a> 担任主帅时移植，"梦之队"打下未来 <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html">Tiki-Taka</a> 的根基</li>
+<li><strong>2008-2012</strong>：通过瓜迪奥拉的巴萨和 <a href="/fifa-worldcup-kg/players/博斯克.html">博斯克</a> 的西班牙国家队，以 <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html">Tiki-Taka</a> 形态完成隔代继承</li>
+</ul>
+<h2 id="_8">代表性比赛</h2>
+<ul>
+<li>1974 决赛：荷兰 1-2 西德，决赛中第一分钟的 14 脚连续传递让全世界震撼</li>
+<li>1974 半决赛荷兰 2-0 巴西：荷兰用全攻全守把卫冕冠军踢得无所适从</li>
+<li>1971-73 欧冠决赛：阿贾克斯连续夺冠，证明全攻全守的可行性</li>
+</ul>
+<h2 id="_9">实施要素</h2>
+<ul>
+<li>球员必须万能：<a href="/fifa-worldcup-kg/players/克鲁伊夫.html">克鲁伊夫</a> 是最典型的"位置无关型"球员</li>
+<li>极高体能要求，要求 90 分钟持续高强度跑动</li>
+<li>后防线必须默契、敢于压上</li>
+<li>守门员要会脚下技术（克罗尔的门将让·凡·贝弗伦是"门卫"鼻祖）</li>
+<li>主帅必须有强大威信去贯彻革命性理念</li>
+</ul>
+<h2 id="_10">局限与衰落</h2>
+<p>全攻全守的最大代价是体能消耗巨大，整支球队踢一届世界杯可能就力竭。1974 决赛荷兰开场领先后被西德反超，部分原因就是后半段体能下降。</p>
+<p>此外，对球员的能力要求实在太高——只有荷兰、西班牙这种青训体系长期培养"全才型球员"的国家才能实施。其他国家临时组建的国家队，一旦少了几名核心，整套体系立即瓦解。</p>
+<p>但全攻全守的精神从未消失。它在 <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html">Tiki-Taka</a> 中以控球形态重生，在 <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html">Gegenpressing</a> 中以高位反抢形态延续，构成现代足球的两条主干。荷兰队虽至今未夺世界杯（<a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html">1974 西德世界杯</a> <a href="/fifa-worldcup-kg/tournaments/1978 阿根廷世界杯.html">1978 阿根廷世界杯</a> <a href="/fifa-worldcup-kg/tournaments/2010 南非世界杯.html">2010 南非世界杯</a> 三度亚军），但全攻全守已成为足球史上最具影响力的战术思想。</p>
+<hr />
+<p><strong>相关条目</strong>：<br />
+- 概念：<a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html">Tiki-Taka</a> <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html">Gegenpressing</a> <a href="/fifa-worldcup-kg/concepts/假 9 号.html">假 9 号</a> <a href="/fifa-worldcup-kg/concepts/433 阵型.html">433 阵型</a> <a href="/fifa-worldcup-kg/concepts/WM 阵型.html">WM 阵型</a><br />
+- 球员：<a href="/fifa-worldcup-kg/players/克鲁伊夫.html">克鲁伊夫</a><br />
+- 教练：<a href="/fifa-worldcup-kg/players/米歇尔斯.html">米歇尔斯</a> <a href="/fifa-worldcup-kg/players/博斯克.html">博斯克</a><br />
+- 赛事：<a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html">1974 西德世界杯</a> <a href="/fifa-worldcup-kg/tournaments/2010 南非世界杯.html">2010 南非世界杯</a><br />
+- 比赛：1974 决赛</p></div><aside class="backlinks-panel">
+  <div class="bl-panel-header">
+    <h3 class="bl-panel-title">链接到本页 <span class="bl-count">24</span></h3>
+    <div class="bl-panel-actions">
+      <button class="bl-action bl-expand-all">展开</button>
+      <button class="bl-action bl-collapse-all">折叠</button>
+    </div>
+  </div>
+  <div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1954 瑞士世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…]] 概念第一次世界级亮相。匈牙利队 的纳多尔·希代古提以"中锋后撤"打法瓦解传统盯人防守体系，是后来荷兰 全攻全守足球、巴萨 Tiki-Taka 战术的直系祖先。  ## 趣闻与典故  - 赫尔贝格的"小心机"**：小组赛 […</div>
+    <a href="/fifa-worldcup-kg/tournaments/1954 瑞士世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1970 墨西哥世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…。荷兰人 米歇尔斯 后来说："1970 年的巴西是我们的灵感来源——但他们靠的是天才，我们必须靠系统。"这就是 全攻全守足球 的诞生背景。  第五，墨西哥队 作为东道主进入八强，证明了"高原优势"+"主场优势"的组合效应——同时…</div>
+    <a href="/fifa-worldcup-kg/tournaments/1970 墨西哥世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1974 西德世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…员防守、位置不断流动"的系统化打法引入荷兰国家队。1971-73 阿贾克斯欧冠三连冠，把这套打法的威力公开化——这就是 全攻全守足球（Totaalvoetbal / Total Football）。  而所有这一切的指挥中枢，是一个叫约翰·克鲁伊夫（J…</div>
+    <a href="/fifa-worldcup-kg/tournaments/1974 西德世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1978 阿根廷世界杯</span>
+    <span class="bl-mention-cat">赛事</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…家中遭遇绑架未遂事件让他不愿远赴局势诡谲的阿根廷。失去 14 号的橙衣军团仍是夺冠热门，因为 米歇尔斯 留下的 全攻全守足球 框架依旧由克罗尔、内斯肯斯、伦森布林克、雷普等人扛着。  东道主 阿根廷队 主帅梅诺蒂（César Luis…</div>
+    <a href="/fifa-worldcup-kg/tournaments/1978 阿根廷世界杯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">433 阵型</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…] 卫冕时阵型实际是"灵活 4-3-3 / 4-2-4"。荷兰队在 1974 西德世界杯 用 4-3-3 配合 全攻全守足球 闯入决赛。1980 年代后期，4-3-3 在欧洲俱乐部一度被 442 阵型 取代，但于 21 世纪初再度复兴。…</div>
+    <a href="/fifa-worldcup-kg/concepts/433 阵型.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">Gegenpressing</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…"足球时间"从 90 分钟切割成无数个 5 秒窗口，深刻改变了现代足球的节奏。  --- 相关条目： - 概念：全攻全守足球 Tiki-Taka 433 阵型 442 阵型 - 教练：勒夫 迪迪埃·德尚…</div>
+    <a href="/fifa-worldcup-kg/concepts/Gegenpressing.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">Tiki-Taka</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…6 德国世界杯]] 解说西班牙比赛时使用，模仿短传球出现的"嗒嗒嗒"节奏，后来成为这一体系的代名词。  战术思想根植于 全攻全守足球。1988-1996 年 克鲁伊夫 在巴塞罗那执教期间打下青训和理念基础，其继承者瓜迪奥拉（Pep Guardi…</div>
+    <a href="/fifa-worldcup-kg/concepts/Tiki-Taka.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">WM 阵型</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…直到 1953 年，普斯卡什 领衔的匈牙利队 6-3 在温布利击败英格兰，用一种"流动的位置交换"踢法（即后来 全攻全守足球 的雏形）撕碎了英格兰僵硬的 WM 站位，WM 的统治才开始动摇。  1958 瑞典世界杯，巴西人用 [[424…</div>
+    <a href="/fifa-worldcup-kg/concepts/WM 阵型.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">假 9 号</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…亚、伊涅斯塔） - 中场必须有控球大师，能持续向假 9 号供球 - 整体队伍踢 Tiki-Taka 或 全攻全守足球 才能发挥假 9 号  ## 局限与衰落 假 9 号的弱点很明显： 1. 无法解决密集防守：当对方主动收缩，不让…</div>
+    <a href="/fifa-worldcup-kg/concepts/假 9 号.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">扩军 16 队</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…巴西） - 1966：442 阵型 雏形（英格兰） - 1970：424 阵型 极致演化 - 1974：全攻全守足球（荷兰） - 1978：链式防守 与全攻全守的对抗  ## 走向扩军  16 队赛制的局限：亚洲、非洲、北中美洲…</div>
+    <a href="/fifa-worldcup-kg/concepts/扩军 16 队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">越位规则演变</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…畅性。  --- 相关条目： - 概念：VAR WM 阵型 Gegenpressing 全攻全守足球 补时严格化 - 球员：姆巴佩 梅西 - 赛事：2018 俄罗斯世界杯 [[2022 卡…</div>
+    <a href="/fifa-worldcup-kg/concepts/越位规则演变.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">链式防守</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…明，"防守不丢分"高于"进攻多进球"  ## 局限与衰落 链式防守的最大软肋是过度依赖一对一盯人。一旦对手频繁换位（如 全攻全守足球 中的位置流动），盯人后卫就会迷失方向。荷兰队在 1974 西德世界杯 用全攻全守理念击溃了链式打法。  更致命…</div>
+    <a href="/fifa-worldcup-kg/concepts/链式防守.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">德国队</span>
+    <span class="bl-mention-cat">国家队</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…先在小组赛 0-1 输给死敌东德，旋即在第二阶段调整阵容、决赛 2-1 击败 克鲁伊夫 领衔的荷兰全攻全守王朝（全攻全守足球），夺冠。这支球队的组织核心还有内策尔、布莱特纳与"轰炸机" 盖德·穆勒——后者保持的世界杯总进球纪录直到 [[2014…</div>
+    <a href="/fifa-worldcup-kg/teams/德国队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">荷兰队</span>
+    <span class="bl-mention-cat">国家队</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…之王"。三度打入决赛（1974 决赛、1978、2010 南非世界杯）三度落败，却用 1970 年代的 全攻全守足球（_Totaalvoetbal_）永久改变了现代足球的战术哲学。米歇尔斯（米歇尔斯）、克鲁伊夫（克鲁伊夫…</div>
+    <a href="/fifa-worldcup-kg/teams/荷兰队.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">克鲁伊夫</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…一届赛事（1974 西德世界杯），还输掉了决赛。但在足球史的叙事里，没有任何一位无冠球员能与他平起平坐。他既是 全攻全守足球（Total Football）哲学的化身，也是这套体系最强大的执行者；既是 阿贾克斯 三连冠欧冠的灵魂，也是…</div>
+    <a href="/fifa-worldcup-kg/players/克鲁伊夫.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">博斯克</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…[2010 南非世界杯]] 2014 巴西世界杯 - 战术哲学：Tiki-Taka 假 9 号 全攻全守足球 - 弟子：哈维 伊涅斯塔 卡西利亚斯 - 哲学先师：克鲁伊夫 米歇尔斯</div>
+    <a href="/fifa-worldcup-kg/players/博斯克.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">普斯卡什</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…位以左脚艺术闻名的射手。他和"神奇的马扎尔人"是 424 阵型 与现代攻势足球最早的成熟样本，深刻影响了之后的 荷兰全攻全守、西班牙传控——多代欧洲教练公开表示，他们的战术受到 1953 年那支匈牙利队的启发。一支没…</div>
+    <a href="/fifa-worldcup-kg/players/普斯卡什.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">米歇尔斯</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…称 "De Generaal"（将军），是 20 世纪足球史上最具理论原创性的教练之一。他和 克鲁伊夫 一起把 Total Football 从俱乐部（阿贾克斯）推上世界杯舞台——1974 决赛，他率领的 荷兰队…</div>
+    <a href="/fifa-worldcup-kg/players/米歇尔斯.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">贝肯鲍尔</span>
+    <span class="bl-mention-cat">人物</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…1990 意大利世界杯 - 同代：贝利 克鲁伊夫 加林查 - 战术：链式防守 全攻全守足球 - 教练身份：贝肯鲍尔（教练）</div>
+    <a href="/fifa-worldcup-kg/players/贝肯鲍尔.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">1970 决赛 巴西-意大利</span>
+    <span class="bl-mention-cat">比赛</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…986 马拉多纳 5 场进球，但有 1 场未破门） - 这支巴西队成为后来 Tiki-Taka 西班牙、全攻全守足球 荷兰等"哲学型球队"的远祖  ## 关键数据 - 进球：贝利 18'、热尔松 65'、雅伊尔津霍 71'、卡洛斯·阿尔…</div>
+    <a href="/fifa-worldcup-kg/matches/1970 决赛 巴西-意大利.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">人物索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…西德 · 球员（1974）+ 教练（1990）双夺冠 · 自由人 发明者 - 克鲁伊夫 · 荷兰 · 全攻全守足球 化身 · 1974 亚军 - 齐达内 · 法国 · 1998 决赛头球双响 + 2006 头槌告别  ## 悲…</div>
+    <a href="/fifa-worldcup-kg/index-pages/人物索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">国家队索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…2010  ## 无冕之王 / 颠覆者  - 荷兰队 · 三次决赛失利（1974 / 1978 / 2010），全攻全守足球 发源地 - 葡萄牙队 · 尤西比奥 1966 + C罗 时代 - 克罗地亚队 · 40…</div>
+    <a href="/fifa-worldcup-kg/index-pages/国家队索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">核心概念索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…大利、阿根廷 1990 - 链式防守 — Catenaccio，意大利 1960s-1980s 自由人系统 - 全攻全守足球 — Total Football，米歇尔斯 克鲁伊夫 1974 西德世界杯 - [[Tiki-…</div>
+    <a href="/fifa-worldcup-kg/index-pages/核心概念索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">赛事总览</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…三冠 / 1970 世纪之战 意大利-德国 |  ### 第三代（1974-1994）· 风格爆炸 6 届赛事，全攻全守足球 与 链式防守 的对抗，马拉多纳 以一人之力定义 1986。  | 届次 | 东道主 | 冠军 | 关键…</div>
+    <a href="/fifa-worldcup-kg/index-pages/赛事总览.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+
+</aside>
+
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-title').forEach(function(el) {
+    el.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.bl-group-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      this.closest('.bl-group').classList.toggle('open');
+    });
+  });
+
+  var favBtn = document.getElementById('fav-btn');
+  var favPop = document.getElementById('fav-pop');
+  if (favBtn && favPop) {
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    var key = isMac ? '⌘ + D' : 'Ctrl + D';
+    favPop.innerHTML =
+      '按 <kbd>' + key + '</kbd> 收藏本页到浏览器书签' +
+      '<button class="fav-pop-copy" id="fav-pop-copy">复制本页链接</button>';
+
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      favPop.classList.toggle('show');
+    });
+    document.addEventListener('click', function(e) {
+      if (!favPop.contains(e.target) && e.target !== favBtn) {
+        favPop.classList.remove('show');
+      }
+    });
+
+    var copyBtn = document.getElementById('fav-pop-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          copyBtn.textContent = '✓ 已复制';
+          copyBtn.classList.add('copied');
+          setTimeout(function() {
+            copyBtn.textContent = '复制本页链接';
+            copyBtn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.bl-expand-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.add('open');
+      });
+    });
+  });
+  document.querySelectorAll('.bl-collapse-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.remove('open');
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
